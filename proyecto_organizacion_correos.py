@@ -4,27 +4,37 @@
 """
 Descripción: El programa lee la bandeja de entrada para poder buscar
 palabras clave en correos, además de poder redactar y enviarlos periódicamente.
-Para envio de correos: smtplib
+Para envio de correos: smtplib, EmailMessage
 Para revisión de bandeja de entrada: imaplib, email
 Para manejo de tiempo: time
+Para salir del programa: sys
+Para acceder a archivos : os
+
 
 
 
 
 IMPORTANTE: Es necesario crear una contraseña de aplicación desde tu cuenta de google
-Por ahora, el código solo funciona con correos gmail
+Por ahora, el código funciona mejor con correos gmail
 
-NOTA: si manda correo a una cuenta outlook, es posible que el mensaje tarde algunos días en llegar (cuarentena de correos microsoft)
+NOTA 1: si manda correo a una cuenta outlook, es posible que el mensaje tarde algunos días en llegar (cuarentena de correos microsoft)
 
-
+NOTA 2: los archivos a adjuntar deben de estar en el mismo directorio que el programa principal
 
 """
+import os
 import sys
 import imaplib
 import email
+
+#from email.mime.text import MIMEText
+#from email.mime.multipart import MIMEMultipart
+#from email.mime.base import MIMEBase
 import smtplib
 from email.header import decode_header
+from email.message import EmailMessage
 from time import sleep
+
 
 caracteres_permitidos = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZñÑáéíóú0123456789@./-"
 
@@ -79,13 +89,55 @@ def mostrar_menu():
     print(opciones)
 
 def escribir_correo():
+    correo_escrito = EmailMessage()
     correo = usuario
     clave = contraseña
     destinatario = input("\nDestinatario: ")
+    correo_escrito["To"] = destinatario
     asunto = input("Asunto: ")
+    correo_escrito["Subject"] = asunto
     mensaje = input("Mensaje: ")
+    correo_escrito.set_content(mensaje)
+
+    desea_adjuntar = validar_string(input("¿Deseas adjuntar un archivo?: ").lower().strip(),caracteres_permitidos)
+    if desea_adjuntar == "si":
+        nombre = input("Escribe el nombre del archivo: ")
+        nombre_archivo = "./" + nombre
+
+        print("\nSelecciona el tipo de archivo:\n1. Archivo .txt \n2. Archivo PDF \n3. Archivo Excel")
+        archivo_elegido = int(input())
+
+        if archivo_elegido == 1:
+            tipo = "text"
+            subtipo = "plain"
+            nombre_archivo = nombre_archivo + ".txt"
+        elif archivo_elegido == 2:
+            tipo = "application"
+            subtipo = "pdf"
+            nombre_archivo = nombre_archivo + ".pdf"
+        elif archivo_elegido == 3:
+            tipo = "application"
+            subtipo = "vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            nombre_archivo = nombre_archivo + ".xlsx"
+
+    
+
+
+        #adjunto de archivo
+        ruta_archivo = nombre_archivo
+        with open(ruta_archivo, "rb") as archivo:
+            adjunto = archivo.read()
+
+        correo_escrito.add_attachment(
+            adjunto, 
+            maintype=tipo, 
+            subtype=subtipo, 
+            filename=os.path.basename(ruta_archivo)
+        )
+
     desea_enviar = validar_string(input("¿Deseas enviarlo?: ").lower().strip(),caracteres_permitidos)
     texto = f"subject: {asunto} \n\n {mensaje}"
+
 
     server = smtplib.SMTP_SSL(servidor_smtp, puerto, local_hostname="localhost")
     server.login(correo, clave)
@@ -112,7 +164,7 @@ def escribir_correo():
                 sleep(segundos)
                 
         elif envio_periodico == "no":
-            server.sendmail(correo, destinatario, texto)
+            server.send_message(correo_escrito)
             print("Correo enviado")
             
     elif desea_enviar == "no":
