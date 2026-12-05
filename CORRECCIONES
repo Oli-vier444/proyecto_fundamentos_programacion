@@ -1,15 +1,8 @@
-Hola profe, hice correcciones en el pseudocodigo_algoritmo_organizador_correos.txt en cuanto a las entradas y salidas, numeración y envíos periódicos, favor de revisar. Gracias
+CORRECCIONES FINALES
 
-Correcciones 2:
+Se realizaron correcciones a los avances 2-9, en los cuales el error era: 
+"El codigo falla despues de ingresar la cantidad de correos a revisar 
+"asunto = asunto.decode(encoding or "utf-8") LookupError: unknown encoding: unknown-8bit""
 
-Avance 2: se eliminó la variable "antiguedad" y se implmentaron otros operadores aritméticos, por ejemplo,
-para calcular el tiempo en días, se multiplica el tiempo en segundos por 86400
-
-Avance 3: Se soluciona el problema de la variable antiguedad y se implementan funciones como validar_string(),
-elegir_proveedor() y escribir_correo()
-
-Avance 4: Se solucionó el problema de inicio de sesión y se proporciona un correo de ejemplo para utilizar.
-
-Avance 5: Se solucionó el problema de inicio de sesión y se proporciona un correo de ejemplo para utilizar.
-
-Hola profe, estos son las correcciones realizadas a cada avance, según el comentario realizado. Le agradecería si los pudiera revisar.
+Se modificó el programa para que pudiera decodificar todos los correos.
+El error ya no ocurre, y los avances 2-9 deberían de estar corrrectos.
