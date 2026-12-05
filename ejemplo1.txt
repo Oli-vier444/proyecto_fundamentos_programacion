@@ -1,0 +1,1 @@
+hola, este es un ejemplo de archivo adjunto a un correo enviado usando python. No hay nada aquí
