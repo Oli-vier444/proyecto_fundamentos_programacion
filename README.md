@@ -7,11 +7,11 @@ Olivier Sebastián Gaytán
 
 A01716797
 
-Hoy en día es indispensable tener un control sobre los correos eléctronicos que se reciben, ya que por este medio de comunicación en ocasiones nos llegan noticias importantes, avisos u oportunidades, y otras veces recibimos mensajes sin importancia a los que es mejor ignorar. Por ello, he decidido hacer una herramienta que pueda ayudar a tener un mejor control sobre los correos, y poder filtrarlos mediante palabras clave, además, permitirá realizar el envío periódico de correos utilizando python, lo que será útil, por ejemplo, si se necesita mandar un reporte a cierta persona cada 30 días, cada semana, etc. La realización de este proyecto tendrá varios desafíos, los cuales tendré que resolver, será un reto implementar los conceptos que vemos en clase y utilizarlos para solucionar los problemas que surjan a lo largo del proceso.  
+Hoy en día es indispensable tener un control sobre los correos electrónicos que se reciben, ya que por este medio de comunicación en ocasiones nos llegan noticias importantes, avisos u oportunidades, y otras veces recibimos mensajes sin importancia a los que es mejor ignorar. Por ello, he decidido hacer una herramienta que pueda ayudar a tener un mejor control sobre los correos, y poder filtrarlos mediante palabras clave, además, permitirá realizar el envío periódico de correos utilizando python, lo que será útil, por ejemplo, si se necesita mandar un reporte a cierta persona cada 30 días, cada semana, etc. La realización de este proyecto tendrá varios desafíos, los cuales tendré que resolver, será un reto implementar los conceptos que vemos en clase y utilizarlos para solucionar los problemas que surjan a lo largo del proceso.  
 
 **Requisitos e instalación**
 
-- Python 3 (https://www.python.org/downloads/)
+- Python 3.14 en adelante (https://www.python.org/downloads/)
 - No hay que instalar librerías externas: el programa solo usa módulos
   que ya vienen con Python.
 - Una cuenta de correo con contraseña de aplicación (ver abajo).  
@@ -19,7 +19,7 @@ Hoy en día es indispensable tener un control sobre los correos eléctronicos qu
 **¿Cómo ejecutar el proyecto?**  
 
 Para ejecutar el programa correctamente es necesario crear una contraseña de aplicación desde tu cuenta de correo electrónico.  
-Se proporcionó un correo de ejemplo y su clave de aplicación en la entrega del avance 8 (strings).
+Se proporcionó un correo de ejemplo y su clave de aplicación en la entrega del avance 8 (strings), así como en la entrega final.
 No se puede agregar al repositorio por cuestiones de seguridad.  
 El código funciona mejor con correos gmail.
 
@@ -31,17 +31,21 @@ yahoo: https://www.youtube.com/watch?v=ZNsQQT9KoIU
 
 NOTAS:
 
+- El programa pide la clave de aplicación, no la contraseña normal.
+  
 - Se recomienda utilizar el correo de ejemplo y clave de aplicación proporcionados.
 
 - Si manda correo a una cuenta outlook, es posible que el mensaje tarde algunos días en llegar (cuarentena de correos Microsoft).
 
-- Los archivos a adjuntar deben de estar en el mismo directorio desde el que se ejecuta el programa (se proporcionan archivos de ejemplo en el repositorio).
+- Los archivos a adjuntar deben estar en el mismo directorio desde el que se ejecuta el programa (se proporcionan archivos de ejemplo en el repositorio).
+
+- Si el usuario decide hacerlo, el programa genera el archivo 'resultados.txt'.
 
 para ejecutar el programa, descárgalo y los archivos de ejemplo (opcional), ábrelo en un editor con python y corre  
 ~~~
-python3 proyecto_organizacion_correos.py
+python proyecto_organizacion_correos.py
 ~~~
-en la terminal. También es posible darle a la flecha de ejecutar (VScode).    
+en la terminal. También es posible darle a la flecha de ejecutar (VS code).    
 
     
 Algoritmo en pseudocódigo:
