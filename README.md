@@ -3,15 +3,25 @@ Repositorio para clase de fundamentos de programación semestre agosto-diciembre
 
 **Organización y automatización de correos electrónicos**
 
+Olivier Sebastián Gaytán
+
+A01716797
+
 Hoy en día es indispensable tener un control sobre los correos eléctronicos que se reciben, ya que por este medio de comunicación en ocasiones nos llegan noticias importantes, avisos u oportunidades, y otras veces recibimos mensajes sin importancia a los que es mejor ignorar. Por ello, he decidido hacer una herramienta que pueda ayudar a tener un mejor control sobre los correos, y poder filtrarlos mediante palabras clave, además, permitirá realizar el envío periódico de correos utilizando python, lo que será útil, por ejemplo, si se necesita mandar un reporte a cierta persona cada 30 días, cada semana, etc. La realización de este proyecto tendrá varios desafíos, los cuales tendré que resolver, será un reto implementar los conceptos que vemos en clase y utilizarlos para solucionar los problemas que surjan a lo largo del proceso. 
 
+**¿Cómo ejecutar el proyecto?**
 
+Para ejecutar el programa correctamente es necesario crear una contraseña de aplicación desde tu cuenta de correo electrónico.
+Se proporcionó un correo de ejemplo y su clave de aplicación en la entrega del avance 8 (strings). No se puede agregar al repositorio por cuestiones de seguridad.
+El código funciona mejor con correos gmail
 
-IMPORTANTE: Es necesario crear una contraseña de aplicación desde tu cuenta de google. El código funciona mejor con correos gmail
+NOTAS:
 
-NOTA 1: si manda correo a una cuenta outlook, es posible que el mensaje tarde algunos días en llegar (cuarentena de correos Microsoft).
+-Se recomienda utilizar el correo de ejemplo y clave de aplicación proporcionados
 
-NOTA 2: los archivos a adjuntar deben de estar en el mismo directorio desde el que se ejecuta el programa (se proporcionan archivos de ejemplo en el repositorio).
+-Si manda correo a una cuenta outlook, es posible que el mensaje tarde algunos días en llegar (cuarentena de correos Microsoft).
+
+-Los archivos a adjuntar deben de estar en el mismo directorio desde el que se ejecuta el programa (se proporcionan archivos de ejemplo en el repositorio).
 
 
 
