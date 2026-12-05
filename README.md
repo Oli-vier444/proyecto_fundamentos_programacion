@@ -41,6 +41,7 @@ NOTAS:
 - Los archivos a adjuntar deben estar en el mismo directorio desde el que se ejecuta el programa (se proporcionan archivos de ejemplo en el repositorio).
 
 - Si el usuario decide hacerlo, el programa genera el archivo 'resultados.txt'.
+- Es posible que no funcione correctamente en ciertas redes, para solucionar esto, utiliza datos móviles.
 
 para ejecutar el programa, descárgalo y los archivos de ejemplo (opcional), ábrelo en un editor con python y corre  
 ~~~
