@@ -5,4 +5,4 @@ Se realizaron correcciones a los avances 2-9, en los cuales el error era:
 "asunto = asunto.decode(encoding or "utf-8") LookupError: unknown encoding: unknown-8bit""
 
 Se modificó el programa para que pudiera decodificar todos los correos.
-El error ya no ocurre, y los avances 2-9 deberían de estar corrrectos.
+El error ya no ocurre, y los avances 2-9 deberían de estar correctos.
