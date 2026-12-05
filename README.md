@@ -11,10 +11,11 @@ Hoy en día es indispensable tener un control sobre los correos electrónicos qu
 
 **Requisitos e instalación**
 
-- Python 3.14 en adelante (https://www.python.org/downloads/)
+- Python 3 (de preferencia version 3.14 en adelante) (https://www.python.org/downloads/)
 - No hay que instalar librerías externas: el programa solo usa módulos
   que ya vienen con Python.
-- Una cuenta de correo con contraseña de aplicación (ver abajo).  
+- Una cuenta de correo con contraseña de aplicación (ver abajo).
+- Conexión a internet.  
 
 **¿Cómo ejecutar el proyecto?**  
 
