@@ -6,52 +6,62 @@ Descripción: El programa lee la bandeja de entrada para poder buscar
 palabras clave en correos, además de poder redactar y enviarlos periódicamente.
 """
 import os
-#la documentación de os se encuentra en: https://docs.python.org/3/library/os.html
+# la documentación de os se encuentra en:
+# https://docs.python.org/3/library/os.html
 
 import sys
-#la documentación de sys se encuentra en: https://docs.python.org/3/library/sys.html#module-sys
+# la documentación de sys se encuentra en:
+# https://docs.python.org/3/library/sys.html#module-sys
 
 import imaplib
-#la documentación de imaplib se encuentra en: https://docs.python.org/3/library/imaplib.html#module-imaplib
+# la documentación de imaplib se encuentra en:
+# https://docs.python.org/3/library/imaplib.html#module-imaplib
 
 import email
-#la documentación de email se encuentra en: https://docs.python.org/3/library/email.html#module-email
+# la documentación de email se encuentra en:
+# https://docs.python.org/3/library/email.html#module-email
 
 import smtplib
-#la documentación de smptlib se encuentra en: https://docs.python.org/3/library/smtplib.html#module-smtplib
+# la documentación de smtplib se encuentra en:
+# https://docs.python.org/3/library/smtplib.html#module-smtplib
 
 from email.header import decode_header
-#la documentación de email.header se encuentra en: https://docs.python.org/3/library/email.header.html#module-email.header
+# la documentación de email.header se encuentra en:
+# https://docs.python.org/3/library/email.header.html#module-email.header
 
 from email.message import EmailMessage
-#la documentación de email.message se encuentra en: https://docs.python.org/3/library/email.message.html#module-email.message
+# la documentación de email.message se encuentra en:
+# https://docs.python.org/3/library/email.message.html#module-email.message
 
 from time import sleep
-#la documentación de time.sleep se encuentra en: https://docs.python.org/3/library/time.html#time.sleep
+# la documentación de time.sleep se encuentra en:
+# https://docs.python.org/3/library/time.html#time.sleep
 
 import re
-#la documentación de re se encuentra en: https://docs.python.org/3/library/re.html#module-re
+# la documentación de re se encuentra en:
+# https://docs.python.org/3/library/re.html#module-re
 
 
-#Evita que el programa se detenga al imprimir caracteres no soportados
+# Evita que el programa se detenga al imprimir caracteres no soportados
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(errors="replace")
 
-caracteres_permitidos = """
-    abcdefghijklmnopqrstuvwxyz"
+CARACTERES_PERMITIDOS = """
+    abcdefghijklmnopqrstuvwxyz
     ABCDEFGHIJKLMNOPQRSTUVWXYZñÑáéíóú0123456789@./-_+
 """
 
 TIPOS_ARCHIVO = [
     ["text", "plain", ".txt"],
     ["application", "pdf", ".pdf"],
-    ["application", 
+    ["application",
      "vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx"],
 ]
 
 
 def validar_string(respuesta, caracteres_p):
-    #Elimina cualquier caracter que no esté en 'caracteres_permitidos'
+    """Elimina cualquier caracter que no esté en 'CARACTERES_PERMITIDOS'"""
+
     texto = []
     for caracter in respuesta:
         if caracter in caracteres_p:
@@ -60,7 +70,8 @@ def validar_string(respuesta, caracteres_p):
 
 
 def pedir_entero_positivo(mensaje):
-    #Pide un entero positivo hasta que este sea ingresado
+    """Pide un entero positivo hasta que este sea ingresado"""
+
     while True:
         try:
             valor = int(input(mensaje))
@@ -76,9 +87,10 @@ def pedir_si_no(mensaje):
     cada vez que el programa pida un 'si' o un 'no',
     si la respuesta es diferente, se pregunta de nuevo
     hasta que sea correcta."""
-    
+
     while True:
-        respuesta = validar_string(input(mensaje).strip().lower(), caracteres_permitidos)
+        respuesta = input(mensaje).strip().lower()
+        respuesta = validar_string(respuesta, CARACTERES_PERMITIDOS)
         respuesta = respuesta.replace("í", "i")
         if respuesta in ("si", "no"):
             return respuesta
@@ -88,16 +100,21 @@ def pedir_si_no(mensaje):
 def elegir_proveedor():
     """ Pide al usuario que escoja el proveedor (preferentemente gmail),
     y devuelve los servidores smtp, imap y el puerto adecuado"""
-   
+
     print("1.Gmail \n2.Otro")
     while True:
         opcion = pedir_entero_positivo("Ingrese el número correspondiente: ")
         if opcion == 1:
             return "imap.gmail.com", "smtp.gmail.com", 465
         elif opcion == 2:
-            print("\nEl programa funciona mejor con correos gmail, puede haber errores al utilizar otro proveedor\n")
-            servidor_imap = validar_string(input("Ingrese la dirección IMAP de su proveedor: "), caracteres_permitidos)
-            servidor_smtp = validar_string(input("Ingrese la dirección SMTP de su proveedor: "), caracteres_permitidos)
+            print("\nEl programa funciona mejor con correos gmail, "
+                  "puede haber errores al utilizar otro proveedor\n")
+            servidor_imap = validar_string(
+                input("Ingrese la dirección IMAP de su proveedor: "),
+                CARACTERES_PERMITIDOS)
+            servidor_smtp = validar_string(
+                input("Ingrese la dirección SMTP de su proveedor: "),
+                CARACTERES_PERMITIDOS)
             puerto = pedir_entero_positivo("Ingrese el puerto del proveedor: ")
             return servidor_imap, servidor_smtp, puerto
         print("Valor inválido")
@@ -105,10 +122,11 @@ def elegir_proveedor():
 
 def pedir_credenciales():
     """Pide el usuario y la clave de aplicación del correo
-    electrónico y los valida con 'caracteres_permitidos'"""
-    
-    usuario = validar_string(input("\nUSUARIO: "), caracteres_permitidos)
-    clave = validar_string(input("CLAVE DE APLICACIÓN: "), caracteres_permitidos)
+    electrónico y los valida con 'CARACTERES_PERMITIDOS'"""
+
+    usuario = validar_string(input("\nUSUARIO: "), CARACTERES_PERMITIDOS)
+    clave = validar_string(input("CLAVE DE APLICACIÓN: "),
+                           CARACTERES_PERMITIDOS)
     return usuario, clave
 
 
@@ -120,7 +138,8 @@ def mostrar_menu():
 def adjuntar_archivo(correo_escrito):
     """Adjunta un archivo al correo"""
     nombre = input("Escribe el nombre del archivo (sin extensión): ").strip()
-    print("\nSelecciona el tipo de archivo:\n1. Archivo .txt \n2. Archivo PDF \n3. Archivo Excel")
+    print("\nSelecciona el tipo de archivo:"
+          "\n1. Archivo .txt \n2. Archivo PDF \n3. Archivo Excel")
     opcion = pedir_entero_positivo("Opción: ")
     if opcion > len(TIPOS_ARCHIVO):
         print("Opción inválida, el correo continuará sin archivo adjunto")
@@ -182,7 +201,8 @@ def enviar_correo(correo_escrito, servidor, puerto, usuario, clave):
     except smtplib.SMTPAuthenticationError:
         print("Usuario o clave de aplicación incorrectos")
     except smtplib.SMTPRecipientsRefused:
-        print("El destinatario fue rechazado intenta otra vez o revisa la dirección")
+        print("El destinatario fue rechazado, "
+              "intenta otra vez o revisa la dirección")
     except (smtplib.SMTPException, OSError) as e:
         print(f"No se pudo enviar el correo: {e}")
     return False
@@ -196,7 +216,8 @@ def envio_periodico(correo_escrito, servidor, puerto, usuario, clave):
     repetir = pedir_entero_positivo("¿Cuántas veces se enviará?: ")
     dias_hasta_ultimo = (repetir - 1) * frecuencia
     print(f"Se enviará cada {frecuencia} días, {repetir} veces "
-          f"(el último envío será en {dias_hasta_ultimo} días). No cierres el programa.")
+          f"(el último envío será en {dias_hasta_ultimo} días). "
+          "No cierres el programa.")
 
     for i in range(repetir):
         if enviar_correo(correo_escrito, servidor, puerto, usuario, clave):
@@ -232,8 +253,7 @@ def decodificar_bytes(datos, codificacion):
         try:
             return datos.decode(cod)
         except (LookupError, UnicodeDecodeError):
-            continue  # codificación desconocida
-    return datos.decode("utf-8", errors="replace")
+            continue
 
 
 def decodificar_texto(valor):
@@ -282,13 +302,15 @@ def obtener_cuerpo(msj):
 
 
 def conectar_imap(servidor, usuario, clave):
-    """Devuelve la conexión IMAP con la bandeja abierta, o None si no es posible"""
+    """Devuelve la conexión IMAP con la bandeja abierta,
+    o None si no es posible"""
 
     try:
         imap = imaplib.IMAP4_SSL(servidor)
         imap.login(usuario, clave)
     except (imaplib.IMAP4.error, OSError):
-        print("No se pudo conectar o iniciar sesión, revisa tu conexión, usuario y clave de aplicación")
+        print("No se pudo conectar o iniciar sesión, "
+              "revisa tu conexión, usuario y clave de aplicación")
         return None
 
     estado, _ = imap.select("INBOX")
@@ -301,7 +323,7 @@ def conectar_imap(servidor, usuario, clave):
 
 def leer_correo(imap, id_msj):
     """Devuelve emisor, asunto y cuerpo o None si no es posible."""
-    
+
     try:
         _, datos = imap.fetch(id_msj, "(BODY.PEEK[])")
         msj = email.message_from_bytes(datos[0][1])
@@ -325,7 +347,8 @@ def guardar_resultados(resultados, ruta="resultados.txt"):
     try:
         with open(ruta, "w", encoding="utf-8") as archivo:
             for emisor, asunto, cuerpo in resultados:
-                archivo.write(f"De: {emisor}\nAsunto: {asunto}\n\n{cuerpo.strip()}\n")
+                archivo.write(f"De: {emisor}\nAsunto: {asunto}\n\n")
+                archivo.write(f"{cuerpo.strip()}\n")
                 archivo.write("-" * 44 + "\n")
         print(f"Resultados guardados en {ruta}")
     except OSError:
@@ -336,8 +359,9 @@ def buscar_correos(servidor_imap, usuario, clave):
     """Busca correos en la bandeja de entrada según palabras clave"""
 
     entrada = input("\nIngrese palabras clave separadas por comas: ")
-    palabras_clave = [p.strip().lower() for p in entrada.split(",") if p.strip()]
-
+    palabras_clave = [palabra.strip().lower()
+                      for palabra in entrada.split(",")
+                      if palabra.strip()]
 
     if not palabras_clave:
         print("No hay palabras clave para buscar")
@@ -364,7 +388,7 @@ def buscar_correos(servidor_imap, usuario, clave):
     ids = todos_ids[-cantidad:]
 
     resultados = []
-    for id_msj in reversed(ids):   # del más reciente al más antiguo
+    for id_msj in reversed(ids):
         fila = leer_correo(imap, id_msj)
         if fila is None:
             print(f"No se pudo leer el correo {id_msj.decode()}")
@@ -380,9 +404,8 @@ def buscar_correos(servidor_imap, usuario, clave):
         print(f"\n{cuerpo.strip()}\n")
     print(f"\nCorreos con palabras clave encontrados: {len(resultados)}")
 
-    
-    if resultados and \
-    pedir_si_no("¿Deseas guardar los resultados en un archivo?: ") == "si":
+    if resultados and pedir_si_no(
+            "¿Deseas guardar los resultados en un archivo?: ") == "si":
         guardar_resultados(resultados)
 
     return resultados
@@ -390,13 +413,14 @@ def buscar_correos(servidor_imap, usuario, clave):
 
 def main():
     """Funcion principal que decide qué hacer según la opción elegida"""
-    
+
     servidor_imap, servidor_smtp, puerto = elegir_proveedor()
     usuario, clave = pedir_credenciales()
 
     while True:
         mostrar_menu()
-        opcion = validar_string(input("Ingrese un número: "), caracteres_permitidos)
+        opcion = validar_string(input("Ingrese un número: "),
+                                CARACTERES_PERMITIDOS)
 
         if opcion == "1":
             buscar_correos(servidor_imap, usuario, clave)
@@ -407,5 +431,6 @@ def main():
             break
         else:
             print("Opción inválida")
+
 
 main()
