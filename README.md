@@ -31,11 +31,11 @@ yahoo: https://www.youtube.com/watch?v=ZNsQQT9KoIU
 
 NOTAS:
 
--Se recomienda utilizar el correo de ejemplo y clave de aplicación proporcionados
+- Se recomienda utilizar el correo de ejemplo y clave de aplicación proporcionados.
 
--Si manda correo a una cuenta outlook, es posible que el mensaje tarde algunos días en llegar (cuarentena de correos Microsoft).
+- Si manda correo a una cuenta outlook, es posible que el mensaje tarde algunos días en llegar (cuarentena de correos Microsoft).
 
--Los archivos a adjuntar deben de estar en el mismo directorio desde el que se ejecuta el programa (se proporcionan archivos de ejemplo en el repositorio).
+- Los archivos a adjuntar deben de estar en el mismo directorio desde el que se ejecuta el programa (se proporcionan archivos de ejemplo en el repositorio).
 
 para ejecutar el programa, descárgalo y los archivos de ejemplo (opcional), ábrelo en un editor con python y corre  
 ~~~
