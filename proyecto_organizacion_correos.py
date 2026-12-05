@@ -189,9 +189,9 @@ def enviar_correo(correo_escrito, servidor, puerto, usuario, clave):
 
     try:
         if puerto == 465:
-            conexion = smtplib.SMTP_SSL(servidor, puerto, timeout=30)
+            conexion = smtplib.SMTP_SSL(servidor, puerto, local_hostname= 'localhost',timeout=30)
         else:
-            conexion = smtplib.SMTP(servidor, puerto, timeout=30)
+            conexion = smtplib.SMTP(servidor, puerto, local_hostname="localhost", timeout=30)
         with conexion as server:
             if puerto != 465:
                 server.starttls()
